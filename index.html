@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kabita Amgain | UI/UX Designer</title>
+    <!-- Added Typography Plugin -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'dark-bg': '#050505', /* Deep Void Black */
+              'dark-card': 'rgba(20, 20, 25, 0.6)', /* Glassmorphic base */
+              'brand-accent': '#8b5cf6', /* Violet-500 */
+              'brand-secondary': '#06b6d4', /* Cyan-500 */
+              'brand-dark': '#4c1d95',
+              'neo-purple': '#a855f7',
+              'neo-cyan': '#22d3ee',
+            },
+            boxShadow: {
+              'glow-sm': '0 0 20px -5px rgba(139, 92, 246, 0.4)',
+              'glow-md': '0 0 30px -5px rgba(139, 92, 246, 0.5)',
+              'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+              'neo-purple': '0 0 15px rgba(168, 85, 247, 0.5), 0 0 30px rgba(168, 85, 247, 0.3)',
+              'neo-cyan': '0 0 15px rgba(34, 211, 238, 0.5), 0 0 30px rgba(34, 211, 238, 0.3)',
+              'neo-white': '0 0 15px rgba(255, 255, 255, 0.3), 0 0 30px rgba(255, 255, 255, 0.1)',
+              'neo-inset': 'inset 0 0 15px rgba(139, 92, 246, 0.2)',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'aurora': 'aurora 60s linear infinite',
+              'shine': 'shine 3s linear infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              aurora: {
+                'from': { 'background-position': '0% 50%' },
+                'to': { 'background-position': '200% 50%' },
+              },
+              shine: {
+                'from': { 'background-position': '200% center' },
+                'to': { 'background-position': '-200% center' },
+              },
+            },
+            typography: (theme) => ({
+              DEFAULT: {
+                css: {
+                  color: theme('colors.gray.300'),
+                  a: {
+                    color: theme('colors.brand.secondary'),
+                    '&:hover': {
+                      color: theme('colors.brand.accent'),
+                    },
+                  },
+                  h1: { color: theme('colors.gray.100') },
+                  h2: { color: theme('colors.gray.100') },
+                  h3: { color: theme('colors.gray.100') },
+                  strong: { color: theme('colors.gray.100') },
+                  code: { color: theme('colors.brand.secondary') },
+                  blockquote: { 
+                    color: theme('colors.gray.400'),
+                    borderLeftColor: theme('colors.brand.accent'),
+                  },
+                  'ol > li::marker': { color: theme('colors.brand.accent') },
+                  'ul > li::marker': { color: theme('colors.brand.accent') },
+                },
+              },
+            }),
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+    <style>
+      /* --- GLOBAL AESTHETICS --- */
+      ::selection {
+        background: rgba(139, 92, 246, 0.3);
+        color: white;
+      }
+      
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: #050505; 
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: #2d2d35; 
+        border-radius: 4px;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        background: #8b5cf6; 
+      }
+
+      body {
+        background-color: #050505;
+      }
+
+      /* --- ADMIN EDITOR STYLES --- */
+      .quill-editor-container .ql-toolbar {
+        border-radius: 0.75rem 0.75rem 0 0 !important;
+        background-color: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-bottom: none !important;
+        backdrop-filter: blur(10px);
+      }
+      .quill-editor-container .ql-container {
+        border-radius: 0 0 0.75rem 0.75rem !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-top: none !important;
+        color: #e5e7eb !important; /* Force text color to light gray */
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        background-color: rgba(0, 0, 0, 0.2);
+      }
+      .quill-editor-container .ql-editor {
+        min-height: 400px;
+        padding: 1.5rem;
+        color: #f3f4f6 !important; /* Force content text to white */
+      }
+      .quill-editor-container .ql-editor p {
+        margin-bottom: 0.8em;
+        line-height: 1.6;
+      }
+      .quill-editor-container .ql-editor strong {
+        color: #fff !important;
+        font-weight: 700;
+      }
+      .quill-editor-container .ql-toolbar .ql-stroke { stroke: #9ca3af !important; }
+      .quill-editor-container .ql-toolbar .ql-fill { fill: #9ca3af !important; }
+      .quill-editor-container .ql-toolbar .ql-picker-label { color: #9ca3af !important; }
+      .quill-editor-container .ql-snow .ql-picker-options {
+        background-color: #111827 !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 0.5rem;
+        padding: 0.5rem 0;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+      }
+      .quill-editor-container .ql-snow .ql-picker-options .ql-picker-item { color: #d1d5db !important; }
+      .quill-editor-container .ql-snow .ql-picker-options .ql-picker-item:hover {
+        background-color: #8b5cf6 !important;
+        color: white !important;
+      }
+
+      /* --- FRONTEND BLOG DISPLAY FIXES --- */
+      .ql-ui, .ql-tooltip, .ql-hidden {
+        display: none !important;
+      }
+
+      .blog-content-view ol {
+        list-style-type: decimal;
+        padding-left: 1.5em;
+        margin-top: 1em;
+        margin-bottom: 1em;
+      }
+      
+      .blog-content-view ul {
+        list-style-type: disc;
+        padding-left: 1.5em;
+        margin-top: 1em;
+        margin-bottom: 1em;
+      }
+
+      .blog-content-view li {
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+      }
+      
+      .blog-content-view img {
+        border-radius: 1rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@6.22.3",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "axios": "https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/esm/axios.js",
+    "quill": "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js",
+    "axios/": "https://aistudiocdn.com/axios@^1.13.2/",
+    "dompurify": "https://cdn.jsdelivr.net/npm/dompurify@3.0.9/dist/purify.es.js",
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-dark-bg text-gray-300 font-sans antialiased overflow-x-hidden selection:bg-brand-accent selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
